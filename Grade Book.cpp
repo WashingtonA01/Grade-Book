@@ -13,7 +13,7 @@ const int NUM_TESTS = 5;
 int  readData(const string& filename, string names[], double scores[][NUM_TESTS]);
 void computeAverages(const double scores[][NUM_TESTS], int count, double avgs[]);
 char letterFromAverage(double avg);
-void printReport(const string names[], const double avgs[], int count);
+void reportCard(const string names[], const double avgs[], int count);
 
 
 int main() {
@@ -33,7 +33,7 @@ int main() {
 
     computeAverages(scores, studentCount, avgs);
 
-    printReport(names, avgs, studentCount);
+    reportCard(names, avgs, studentCount);
 
     return 0;
 }
@@ -74,7 +74,7 @@ void computeAverages(const double scores[][NUM_TESTS], int count, double avgs[])
     }
 }
 
-char letterFromAverage(double avg) {
+char letterAverage(double avg) {
     if (avg >= 90.0) return 'A';
     if (avg >= 80.0) return 'B';
     if (avg >= 70.0) return 'C';
@@ -82,7 +82,7 @@ char letterFromAverage(double avg) {
     return 'F';
 }
 
-void printReport(const string names[], const double avgs[], int count) {
+void reportCard(const string names[], const double avgs[], int count) {
     cout << fixed << setprecision(2);
     cout << left << setw(20) << "Student"
         << right << setw(12) << "Average"
@@ -92,6 +92,6 @@ void printReport(const string names[], const double avgs[], int count) {
     for (int i = 0; i < count; ++i) {
         cout << left << setw(20) << names[i]
             << right << setw(12) << avgs[i]
-            << setw(12) << letterFromAverage(avgs[i]) << "\n";
+            << setw(12) << letterAverage(avgs[i]) << "\n";
     }
 }
